@@ -1,4 +1,4 @@
-<main id="content" class="remote">
+<main id="content" class="remote remote-coverage">
   <!-- HERO SECTION -->
   <section class="remote-hero">
     <div class="remote-container remote-hero-grid">
@@ -79,6 +79,7 @@
             <h3>Câmeras de Segurança, CFTV e Alarmes</h3>
             <p class="solution-desc">Instalação, manutenção preventiva e configuração completa no local para casas, apartamentos, condomínios, lojas, galpões e empresas em BH.</p>
           </div>
+          <details class="plan-details"><summary>Ver detalhes do serviço</summary>
           <ul class="solution-features">
             <li><i class="fas fa-check-circle" aria-hidden="true"></i> <strong>Instalação de Câmeras HD e Full HD:</strong> Câmeras com visão noturna infravermelho e áudio.</li>
             <li><i class="fas fa-check-circle" aria-hidden="true"></i> <strong>Aplicativo no Celular:</strong> Veja as imagens ao vivo e gravações direto no seu smartphone de onde estiver.</li>
@@ -86,6 +87,7 @@
             <li><i class="fas fa-check-circle" aria-hidden="true"></i> <strong>Manutenção de DVR e Cabeamento:</strong> Recuperação de sistemas antigos, troca de conectores e fontes.</li>
             <li><i class="fas fa-check-circle" aria-hidden="true"></i> <strong>Técnico no Local:</strong> Visita com hora marcada em todos os bairros de BH e cidades vizinhas.</li>
           </ul>
+          </details>
           <div class="solution-footer">
             <a class="remote-button highlight-button full-width" data-contact="Olá! Gostaria de um orçamento para instalação ou manutenção de câmeras de segurança no meu bairro." href="#atendimento">
               <i class="fab fa-whatsapp" aria-hidden="true"></i> PEDIR ORÇAMENTO DE CÂMERAS
@@ -103,6 +105,7 @@
             <h3>Suporte Remoto de TI e Manutenção</h3>
             <p class="solution-desc">Conserte problemas de computador, notebook e rede na hora, sem precisar tirar cabos ou esperar o técnico se deslocar no trânsito de BH.</p>
           </div>
+          <details class="plan-details"><summary>Ver detalhes do serviço</summary>
           <ul class="solution-features">
             <li><i class="fas fa-check-circle" aria-hidden="true"></i> <strong>Lentidão e Travamentos:</strong> Limpeza completa, aceleração de inicialização e otimização.</li>
             <li><i class="fas fa-check-circle" aria-hidden="true"></i> <strong>Remoção de Vírus e Malwares:</strong> Varredura profunda sem apagar seus arquivos pessoais.</li>
@@ -110,6 +113,7 @@
             <li><i class="fas fa-check-circle" aria-hidden="true"></i> <strong>PJe e Certificados Digitais:</strong> PJeOffice, tokens OAB, Shodo e assinadores de processos.</li>
             <li><i class="fas fa-check-circle" aria-hidden="true"></i> <strong>Sem taxa de visita:</strong> Atendimento imediato para qualquer bairro de BH.</li>
           </ul>
+          </details>
           <div class="solution-footer">
             <a class="remote-button full-width" data-contact="Olá! Preciso de suporte de TI no meu computador por acesso remoto. Pode me ajudar?" href="#atendimento">
               <i class="fab fa-whatsapp" aria-hidden="true"></i> PEDIR SUPORTE DE INFORMÁTICA
@@ -617,6 +621,22 @@
     var notFound = document.getElementById('notFoundMsg');
     if(!input) return;
 
+    // Keep the full neighborhood list available without making the page much
+    // longer than the homepage. The region heading remains the native toggle.
+    sections.forEach(function(sec){
+      var header = sec.querySelector('.region-header');
+      var grid = sec.querySelector('.bairros-grid');
+      if(!header || !grid) return;
+      var details = document.createElement('details');
+      details.className = 'region-details';
+      var summary = document.createElement('summary');
+      summary.className = 'region-header';
+      while(header.firstChild) summary.appendChild(header.firstChild);
+      details.appendChild(summary);
+      details.appendChild(grid);
+      sec.replaceChild(details, header);
+    });
+
     input.addEventListener('input', function(){
       var q = input.value.toLowerCase().trim();
       clearBtn.style.display = q ? 'inline-block' : 'none';
@@ -637,6 +657,8 @@
           }
         });
         sec.style.display = secVisible ? '' : 'none';
+        var details = sec.querySelector('.region-details');
+        if(details) details.open = !!q && secVisible;
       });
 
       if(notFound) notFound.style.display = (!anyVisible && q) ? 'block' : 'none';
