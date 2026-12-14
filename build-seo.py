@@ -92,8 +92,8 @@ for path, title, desc, service_name in PAGES:
 <meta property="og:locale" content="pt_BR"><meta property="og:type" content="website">
 <meta property="og:site_name" content="Top Info BH"><meta property="og:title" content="{html.escape(title,quote=True)}">
 <meta property="og:description" content="{html.escape(desc,quote=True)}"><meta property="og:url" content="{url}">
-<meta property="og:image" content="{ORIGIN}/assets/1cb48ea26eeb4630.png"><meta property="og:image:alt" content="Top Info BH — informática em Belo Horizonte">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{html.escape(title,quote=True)}"><meta name="twitter:description" content="{html.escape(desc,quote=True)}">
+<meta property="og:image" content="{ORIGIN}/assets/social-preview.png"><meta property="og:image:secure_url" content="{ORIGIN}/assets/social-preview.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1676"><meta property="og:image:height" content="938"><meta property="og:image:alt" content="Top Info BH — informática em Belo Horizonte">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{ORIGIN}/assets/social-preview.png"><meta name="twitter:title" content="{html.escape(title,quote=True)}"><meta name="twitter:description" content="{html.escape(desc,quote=True)}">
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('</','<\\/')}</script>
 '''
     page = page.replace('</head>', metadata + '</head>', 1)
